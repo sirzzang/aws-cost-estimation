@@ -42,7 +42,7 @@ for f in "$CACHE_DIR"/audit-*.json; do
     if (( n > 0 )); then
       marker=""
       awk -v d="$daily" 'BEGIN{exit !(d>=5)}' && marker="⚠️ "
-      audit_line="[aws-cost] ${marker}활성 리소스 ${n}개, 일일 추정 \$${daily} / KRW ${krw_fmt}  (자세히: /aws-cost audit)"
+      audit_line="aws-cost: ${marker}활성 리소스 ${n}개, 일일 추정 \$${daily} / KRW ${krw_fmt}  (자세히: /aws-cost audit)"
     fi
     break
   fi
@@ -52,7 +52,7 @@ done
 estimate_line=""
 case "$kind" in
   terraform|cloudformation|shell-iac)
-    estimate_line="[aws-cost] 📁 ${kind}: $(basename "$PWD") — /aws-cost estimate 실행 권장"
+    estimate_line="aws-cost: 📁 ${kind}: $(basename "$PWD") — /aws-cost estimate 실행 권장"
     ;;
 esac
 

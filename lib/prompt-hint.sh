@@ -22,9 +22,9 @@ if printf "%s" "$prompt" \
     [[ -n "$daily" ]] && break
   done
   if [[ -n "$daily" ]]; then
-    printf "[aws-cost] 💡 실행 전 /aws-cost estimate 권장. 마지막 audit: 일 추정 \$%s.\n" "$daily"
+    printf "aws-cost: 💡 실행 전 /aws-cost estimate 권장. 마지막 audit: 일 추정 \$%s.\n" "$daily"
   else
-    printf "[aws-cost] 💡 실행 전 /aws-cost estimate 권장.\n"
+    printf "aws-cost: 💡 실행 전 /aws-cost estimate 권장.\n"
   fi
 fi
 
